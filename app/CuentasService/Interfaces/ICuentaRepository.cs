@@ -1,0 +1,1 @@
+using CuentasService.Domain.Entities; namespace CuentasService.Interfaces; public interface ICuentaRepository{Task<Cuenta?> GetByIdAsync(long id);Task<Cuenta?> GetByNumeroAsync(string numeroCuenta);Task<IEnumerable<Cuenta>> ListAsync();Task<Cuenta> AddAsync(Cuenta cuenta);Task UpdateAsync(Cuenta cuenta);Task DeleteAsync(Cuenta cuenta);}

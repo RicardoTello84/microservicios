@@ -1,0 +1,1 @@
+using CuentasService.Domain.Entities; namespace CuentasService.Interfaces; public interface IMovimientoRepository{Task<Movimiento> AddAsync(Movimiento movimiento); Task<IEnumerable<Movimiento>> ListByCuentaAndFechaAsync(long cuentaId, DateOnly desde, DateOnly hasta);}

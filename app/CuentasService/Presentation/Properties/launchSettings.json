@@ -1,0 +1,17 @@
+{
+  "profiles": {
+    "CuentasService.Presentation": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "applicationUrl": "https://localhost:57317;http://localhost:57318",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "RabbitMQ:Host": "localhost",
+        "RabbitMQ:Port": "5672",
+        "RabbitMQ:User": "guest",
+        "RabbitMQ:Pass": "guest"
+      }
+    }
+}

@@ -1,0 +1,18 @@
+{
+  "profiles": {
+    "ClientesService.Presentation": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "applicationUrl": "https://localhost:57315;http://localhost:57316",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "RabbitMQ:Host": "localhost",
+        "RabbitMQ:Port": "5672",
+        "RabbitMQ:User": "guest",
+        "RabbitMQ:Pass": "guest"
+      }
+    }
+  }
+}

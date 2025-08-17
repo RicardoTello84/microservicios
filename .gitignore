@@ -1,0 +1,45 @@
+
+# ---- .NET / Visual Studio ----
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.vscode/*
+.vs/
+bin/
+obj/
+TestResult*/
+*.coverage
+*.coveragexml
+*.csproj.user
+
+# NuGet
+*.nupkg
+**/packages/*
+*.snupkg
+
+# Logs
+*.log
+logs/
+
+# Rider
+.idea/
+
+# Mac/Linux
+.DS_Store
+*.swp
+
+# Docker
+**/.env
+**/docker-compose.override.yml
+**/*.pid
+
+# Secrets (use dotnet user-secrets or env vars)
+**/appsettings.Local.json
+**/appsettings.*.secrets.json
+secrets.json
+
+# Publish outputs
+/app/publish/
+/publish/
+/dist/

@@ -1,0 +1,1 @@
+namespace ClientesService.Interfaces; public interface IMessageBus{Task PublishAsync(string topic,string message,System.Threading.CancellationToken ct=default);}

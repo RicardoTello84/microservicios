@@ -1,0 +1,82 @@
+
+version: "3.9"
+
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: mssql
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=Mvr$080230
+      - MSSQL_PID=Express
+    ports:
+      - "1433:1433"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/1433'"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    
+  clientesapi:
+    build:
+      context: .
+      dockerfile: app/ClientesService/Presentation/Dockerfile
+    container_name: clientesapi
+    depends_on:
+      mssql:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__SqlServer=Server=mssql,1433;Database=dbClientes;User Id=sa;Password=Mvr$080230;Trusted_Connection=False;MultipleActiveResultSets=true;Encrypt=False
+      - RabbitMQ__Host=rabbitmq
+      - RabbitMQ__Port=5672
+      - RabbitMQ__User=guest
+      - RabbitMQ__Pass=guest
+      - RabbitMQ__VHost=/
+    ports:
+      - "8081:8080"
+
+  cuentasapi:
+    build:
+      context: .
+      dockerfile: app/CuentasService/Presentation/Dockerfile
+    container_name: cuentasapi
+    depends_on:
+      mssql:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__SqlServer=Server=mssql,1433;Database=dbCuentas;User Id=sa;Password=Mvr$080230;TrustServerCertificate=True
+      - RabbitMQ__Host=rabbitmq
+      - RabbitMQ__Port=5672
+      - RabbitMQ__User=guest
+      - RabbitMQ__Pass=guest
+      - RabbitMQ__VHost=/
+    ports:
+      - "8082:8080"
+
+networks:
+  default:
+    name: microservicios_net
+    driver: bridge
